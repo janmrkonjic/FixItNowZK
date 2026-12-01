@@ -1,4 +1,4 @@
-# Poročilo – Naloga 6: Načrtovanje presoje kakovosti (ISO/IEC 25040 in ISO/IEC 25010:2023)
+# Poročilo – Naloga 7: Načrtovanje presoje kakovosti (ISO/IEC 25040 in ISO/IEC 25010:2023)
 
 - **Predmet presoje:** Spletna platforma **FixItNow** (zaledje Java 25 / Spring Boot 3.5.14 / Spring Security 6, baza PostgreSQL 16 v Dockerju na vratih `5433`, odjemalec React 19 / TypeScript / Vite na `localhost:5173`).
 - **Ekipa:** Jan Mrkonjič, Luka Grobelnik, Alan Labaš.
@@ -101,4 +101,6 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 
 ## 5. Priloga: Celoten pogovor z agentom UI
 
-> *(Prazen razdelek za vstavitev celotnega pogovora z agentom UI.)*
+- **Jan Mrkonjič:** [pogovor_jan.md](pogovor_jan.md)
+- **Luka Grobelnik:** `[TODO – dodati povezavo na pogovor_luka.md]`
+- **Alan Labaš:** `[TODO – dodati povezavo na pogovor_alan.md]`

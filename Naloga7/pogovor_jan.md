@@ -1,6 +1,6 @@
 # Priloga: Celoten pogovor z agentom UI (Jan Mrkonjič)
 
-- **Projekt:** FixItNow (`Zagotavljanje kakovosti` – Naloga 6)
+- **Projekt:** FixItNow (`Zagotavljanje kakovosti` – Naloga 7)
 - **Datum:** 1. 12. 2026
 - **Orodje / Model:** Antigravity (Gemini)
 
@@ -18,7 +18,7 @@ V 3-članski ekipi (Jan Mrkonjič, Luka Grobelnik, Alan Labaš) smo se že dogov
 
 Najprej preglej dejanski projekt v repozitoriju (README.md, CLAUDE.md, Naloga3/porocilo.md ter naloga4/fixitnow_security_test.py in naloga4/porocilo.md), da bodo vse končne točke, funkcionalni sklopi in orodja 100 % resnični za FixItNow.
 
-Nato ustvari kratko, jedrnato, a vsebinsko popolno poročilo v datoteki `Naloga6/porocilo.md` v slovenščini, ki naj vsebuje:
+Nato ustvari kratko, jedrnato, a vsebinsko popolno poročilo v datoteki `Naloga7/porocilo.md` v slovenščini, ki naj vsebuje:
 1. Opredelitev presoje (ISO/IEC 25040 – Korak 1): predmet presoje (FixItNow: Spring Boot, PostgreSQL v Dockerju, React/TS), namen, deležniki, raven strogosti in jasna opomba, da meritev še ne izvajamo.
 2. Model kakovosti (ISO/IEC 25010:2023): pregled 4 izbranih karakteristik z utemeljitvijo izbire in razdelitvijo po članih + kratka tabela z utemeljitvijo izključitve ostalih 5 karakteristik (Compatibility, Interaction capability, Maintainability, Flexibility, Safety).
 3. Specifikacija merjenja (ISO/IEC 25040 – Korak 2):
@@ -39,11 +39,11 @@ Pomembno:
 
 ## Odgovor 1 – Agent UI
 
-*(Orodja: branje datotek `README.md`, `CLAUDE.md`, `Naloga3/porocilo.md`, `naloga4/fixitnow_security_test.py`, `naloga4/porocilo.md`, `backend/pom.xml`, `frontend/package.json`, `backend/CLAUDE.md`, `backend/src/main/java/com/example/backend/config/SecurityConfig.java`; zapis datoteke `Naloga6/porocilo.md`.)*
+*(Orodja: branje datotek `README.md`, `CLAUDE.md`, `Naloga3/porocilo.md`, `naloga4/fixitnow_security_test.py`, `naloga4/porocilo.md`, `backend/pom.xml`, `frontend/package.json`, `backend/CLAUDE.md`, `backend/src/main/java/com/example/backend/config/SecurityConfig.java`; zapis datoteke `Naloga7/porocilo.md`.)*
 
-Pregledal sem projektno dokumentacijo in obstoječe testne artefakte v repozitoriju (`README.md`, `CLAUDE.md`, `Naloga3/porocilo.md`, `naloga4/fixitnow_security_test.py`, `naloga4/porocilo.md` ter konfiguracijo v `backend/pom.xml`, `frontend/package.json` in `SecurityConfig.java`) ter pripravil poročilo v `Naloga6/porocilo.md`.
+Pregledal sem projektno dokumentacijo in obstoječe testne artefakte v repozitoriju (`README.md`, `CLAUDE.md`, `Naloga3/porocilo.md`, `naloga4/fixitnow_security_test.py`, `naloga4/porocilo.md` ter konfiguracijo v `backend/pom.xml`, `frontend/package.json` in `SecurityConfig.java`) ter pripravil poročilo v `Naloga7/porocilo.md`.
 
-### Povzetek vsebine v `Naloga6/porocilo.md`
+### Povzetek vsebine v `Naloga7/porocilo.md`
 1. **Opredelitev presoje (ISO/IEC 25040 – Korak 1):** opis predmeta presoje (FixItNow: Spring Boot 3.5.14 / Java 25, PostgreSQL 16 v Dockerju na vratih `5433`, React 19 / TypeScript / Vite), namen, deležniki, kombinirana raven strogosti in izrecna opomba, da meritev v tej nalogi še ne izvajate.
 2. **Model kakovosti (ISO/IEC 25010:2023):** 4 izbrane karakteristike s po 3 podkarakteristikami (enakomerna razdelitev po članih, vključno s posodobljeno terminologijo *Resistance* in *Faultlessness*) ter tabela z utemeljitvijo izključitve ostalih 5 karakteristik (*Compatibility*, *Interaction capability*, *Maintainability*, *Flexibility*, *Safety*).
 3. **Specifikacija merjenja (ISO/IEC 25040 – Korak 2):**
@@ -67,9 +67,9 @@ Na izbranem projektu boste izvedli presojo kakovosti po postopku ISO/IEC 25040. 
 
 ## Odgovor 2 – Agent UI
 
-*(Orodja: prepis skrajšane različice datoteke `Naloga6/porocilo.md`.)*
+*(Orodja: prepis skrajšane različice datoteke `Naloga7/porocilo.md`.)*
 
-Poročilo v `Naloga6/porocilo.md` sem skrajšal in strnil izključno na zahtevane elemente naloge:
+Poročilo v `Naloga7/porocilo.md` sem skrajšal in strnil izključno na zahtevane elemente naloge:
 
 - **Uvod (ISO/IEC 25040 – Korak 1):** jedrnat opis predmeta presoje (FixItNow), ekipe, namena, ravni strogosti in obsega (brez izvajanja meritev).
 - **1. Izbor in utemeljitev 4 karakteristik (ISO/IEC 25010:2023):** ena pregledna tabela z delitvijo po članih ter kratek stavek z utemeljitvijo izključitve ostalih 5 karakteristik.
@@ -81,10 +81,10 @@ Poročilo v `Naloga6/porocilo.md` sem skrajšal in strnil izključno na zahtevan
 
 ## Sporočilo 3 – Uporabnik (Jan Mrkonjič)
 
-zdaj pa zelim da v mapo naloga6 dodas se celoten pogovor, ki sma ga imela in ga shranis v pogovor_jan.md
+zdaj pa zelim da v mapo naloga7 dodas se celoten pogovor, ki sma ga imela in ga shranis v pogovor_jan.md
 
 ---
 
 ## Odgovor 3 – Agent UI
 
-Celoten pogovor je shranjen v datoteko `Naloga6/pogovor_jan.md`.
+Celoten pogovor je shranjen v datoteko `Naloga7/pogovor_jan.md`.
