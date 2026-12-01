@@ -38,7 +38,9 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 - **Mejne vrednosti:** **2:** $X_{\text{FC}} = 100\,\%$ ($A = 0$) · **1:** $90\,\% \le X_{\text{FC}} < 100\,\%$ (manjkajo le nekritične funkcije; jedrni sklopi `F-01`, `F-03`, `F-04`, `F-08` so 100 %) · **0:** $X_{\text{FC}} < 90\,\%$ ali manjka katera jedrna podzahteva.
 
 #### `M-FS-2` – *Functional correctness* (Luka Grobelnik) *(blokirna)*
-> `[TODO – izpolni Luka Grobelnik]`
+- **Metrika (ISO/IEC 25023 – *FCr-1*):** $X_{\text{FCr}} = \left(1 - \frac{N_{\text{err}}}{N_{\text{total}}}\right) \times 100\,\%$, kjer je $N_{\text{err}}$ število neuspešnih preverjanj pričakovanih izhodov, $N_{\text{total}}$ pa skupno število preverjanj v vseh 9 funkcionalnih scenarijih `TS-01`–`TS-09` in zalednih testih poslovne logike; ločeno beležimo število kritičnih domenskih napak $N_{\text{crit}}$ (napačna validacija IBAN MOD-97 ali zneska računa $\ge 1{,}00\text{ €}$, neveljaven prehod stanja zahtevka, napačno prostorsko filtriranje/razvrščanje ali dovoljena ocena brez zaključenega zahtevka).
+- **Način merjenja:** Izvedba vseh 9 scenarijev iz `Naloga3/porocilo.md` in `Naloga5/porocilo.md` proti živemu zaledju (Playwright `frontend/e2e/ts01..ts06` z `USE_LIVE_BACKEND=true`, Cypress `frontend/cypress/e2e/ts07..ts09` oz. ročni protokol po ISO/IEC/IEEE 29119-3 na čisti bazi s `seed_api.py`) ter zagon zalednih testov enot (`./mvnw test` v `backend/`, npr. `GeoUtilsTest`, `IbanValidatorTest`, `TicketServiceTest`, `ReviewServiceImplTest`, `ProviderSearchServiceImplTest`).
+- **Mejne vrednosti:** **2:** $X_{\text{FCr}} = 100\,\%$ in $N_{\text{crit}} = 0$ · **1:** $95\,\% \le X_{\text{FCr}} < 100\,\%$ in $N_{\text{crit}} = 0$ (le nekritična odstopanja prikaza ali besedila brez vpliva na poslovna pravila) · **0:** $X_{\text{FCr}} < 95\,\%$ ali $N_{\text{crit}} \ge 1$.
 
 #### `M-FS-3` – *Functional appropriateness* (Alan Labaš)
 > `[TODO – izpolni Alan Labaš]`
@@ -61,7 +63,21 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 - **Mejne vrednosti:** **2:** $K_{\text{bf}} \le 10$ na obeh točkah (brez izpada javnih točk) in $N_{\text{CVE(High/Crit)}} = 0$ · **1:** delna zaščita ($11 \le K_{\text{bf}} \le 20$ ali le na eni točki) ali $1 \le N_{\text{CVE(High)}} \le 2$ ob $N_{\text{CVE(Crit)}} = 0$ · **0:** $K_{\text{bf}} > 20$ na obeh točkah ali $N_{\text{CVE(Crit)}} \ge 1$ ali $N_{\text{CVE(High)}} \ge 3$ ali izpad storitve.
 
 ### 2.4 Zmogljivostna učinkovitost (*Performance efficiency*) – Luka Grobelnik
-> `[TODO – izpolni Luka Grobelnik: M-PE-1, M-PE-2, M-PE-3]`
+
+#### `M-PE-1` – *Time behaviour*
+- **Metrika (ISO/IEC 25023 – *PTb-1*, *PTb-2*):** 95. percentil splošnega odzivnega časa $T_{p95}$ (`http_req_duration`) ter $p(95)$ po treh kritičnih skupinah končnih točk: prostorsko iskanje $T_{\text{search},p95}$ (`GET /api/v1/providers/search`), prijava z BCrypt $T_{\text{login},p95}$ (`POST /api/v1/auth/login`) in ustvarjanje zahtevka $T_{\text{ticket},p95}$ (`POST /api/tickets`) pri profilu normalne in dnevne vršne obremenitve (`load`, do 50 VUs).
+- **Način merjenja:** Izvedba obremenitvenega testa z **Grafana k6** (`PROFILE=load k6 run naloga4/fixitnow_k6_test.js`, stopnje `0 → 20 → 50 → 0 VUs`) na ponastavljeni bazi s `seed_api.py`, ki ločeno zbira `http_req_duration` ter prilagojene trende `search_duration`, `login_duration` in `create_ticket_duration`.
+- **Mejne vrednosti:** **2:** $T_{p95} < 500\text{ ms}$ ter $T_{\text{search},p95} < 350\text{ ms}$, $T_{\text{login},p95} < 800\text{ ms}$ in $T_{\text{ticket},p95} < 600\text{ ms}$ · **1:** $500\text{ ms} \le T_{p95} \le 1000\text{ ms}$ (ali prekoračitev pri največ eni skupini za $\le 50\,\%$, pri čemer $T_{\text{login},p95} \le 1200\text{ ms}$) · **0:** $T_{p95} > 1000\text{ ms}$ ali $T_{\text{search},p95} > 700\text{ ms}$ ali $T_{\text{login},p95} > 1200\text{ ms}$ ali $T_{\text{ticket},p95} > 1000\text{ ms}$.
+
+#### `M-PE-2` – *Resource utilization*
+- **Metrika (ISO/IEC 25023 – *PRu-1*, *PRu-2*):** Povprečna in vršna zasedenost procesorja ($U_{\text{CPU}}$) ter pomnilnika / JVM kopice ($U_{\text{RAM}}$) za proces zaledja `java` (Spring Boot) in zabojnik `backend_postgres`, ter zasedenost bazena povezav **HikariCP** $U_{\text{DB}} = \frac{C_{\text{active}}}{C_{\text{max}}} \times 100\,\%$ ($C_{\text{max}} = 10$ v `backend/src/main/resources/application.yml`) in število napak izčrpanja povezav $N_{\text{pool\_err}}$ (`SQLTransientConnectionException`) med obremenitvenim testom (`load`, 50 VUs).
+- **Način merjenja:** Med zagonom `PROFILE=load k6 run naloga4/fixitnow_k6_test.js` vzporedno vzorčimo (na 2 s) porabo zabojnika z `docker stats`, procesa JVM z `jstat -gc` / `pidstat` (saj `spring-boot-starter-actuator` ni vključen v `backend/pom.xml`), število aktivnih baznih povezav s poizvedbo `pg_stat_activity` na `backend_db` ter dnevnike Spring Boot za napake HikariCP.
+- **Mejne vrednosti:** **2:** povprečni $U_{\text{CPU}} \le 70\,\%$, $U_{\text{RAM}} \le 75\,\%$ dodeljenega pomnilnika, $U_{\text{DB}} \le 80\,\%$ ($\le 8/10$ aktivnih povezav) in $N_{\text{pool\_err}} = 0$ · **1:** $70\,\% < U_{\text{CPU}} \le 85\,\%$ ali $75\,\% < U_{\text{RAM}} \le 90\,\%$ ali kratkotrajni vrh $U_{\text{DB}} \le 100\,\%$ brez trajnega naraščanja pomnilnika in ob $N_{\text{pool\_err}} = 0$ · **0:** $U_{\text{CPU}} > 85\,\%$ ali $U_{\text{RAM}} > 90\,\%$ (ali `OutOfMemoryError`) ali $N_{\text{pool\_err}} \ge 1$.
+
+#### `M-PE-3` – *Capacity*
+- **Metrika (ISO/IEC 25023 – *PCa-1*, *PCa-2*):** Največje število sočasnih uporabnikov $U_{\text{max}}$ (VUs) in trajna prepustnost $R_{\text{max}}$ (`http_reqs` v req/s), pri katerih sistem še ohranja meje `http_req_failed < 1,0 %`, `checks > 99,0 %` in $T_{p95} < 1500\text{ ms}$, ter preživetje nenadnega sunka (`spike` na 400 VUs) brez sesutja JVM in s stopnjo napak `< 5,0 %`.
+- **Način merjenja:** Izvedba stresnega profila (`PROFILE=stress k6 run naloga4/fixitnow_k6_test.js`, stopnje `50 → 150 → 300 → 500 → 800 VUs`) za določitev točke preloma ($U_{\text{max}}$, $R_{\text{max}}$) ter profila nenadnega sunka (`PROFILE=spike`, skok `20 → 400 VUs` v 15 s) z izvozom `--out json` in analizo krivulj `vus`, `http_reqs`, `http_req_duration` in `http_req_failed`.
+- **Mejne vrednosti:** **2:** $U_{\text{max}} \ge 150\text{ VUs}$ in $R_{\text{max}} \ge 80\text{ req/s}$ znotraj mej ter preživet `spike` (400 VUs) z `http_req_failed < 5 %` brez sesutja · **1:** $50 \le U_{\text{max}} < 150\text{ VUs}$ ali $40 \le R_{\text{max}} < 80\text{ req/s}$ (podprta dnevna konica 50 VUs, hitrejša degradacija latence pod stresom) brez sesutja JVM · **0:** $U_{\text{max}} < 50\text{ VUs}$ ali $R_{\text{max}} < 40\text{ req/s}$ ali `http_req_failed` $\ge 5\,\%$ pri `spike` testu ali sesutje zaledja/baze.
 
 ### 2.5 Zanesljivost (*Reliability*) – Alan Labaš
 > `[TODO – izpolni Alan Labaš: M-RE-1, M-RE-2, M-RE-3]`
@@ -79,9 +95,16 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 | **`M-SE-2`**<br>*Integrity* | **Da**, meri zaščito podatkov, vnosov in žetonov JWT pred spreminjanjem in injiciranjem. *Omejitev:* črnoškatlasti DAST/ZAP preveri znan nabor napadnih vzorcev in ne izključi vseh domenskih logičnih napak (npr. plačilnih webhookov). | **Da**, z `naloga4/fixitnow_security_test.py` (`SEC-01..03`, `SEC-05`) in **OWASP ZAP 2.17.0** v Dockerju. | **ISO/IEC 25023:2016** (*SIn-1*, *SIn-2*), **OWASP Top 10:2021** (*A03*, *A05*), **OWASP ASVS v4.0.3** (*V3.5*, *V5*). |
 | **`M-SE-3`**<br>*Resistance* | **Da**, ocenjuje vzdržnost storitve med brute-force napadom in izpostavljenost znanim izrabam odvisnosti. *Omejitev:* lokalni test ne simulira porazdeljenega omrežnega DDoS napada; SCA ne zazna ranljivosti *zero-day* in ne preverja vedno dosegljivosti kode. | **Da**, z `naloga4/fixitnow_security_test.py` (`SEC-04`), **OWASP ZAP** (`Retire.js`), `npm audit` in **OWASP Dependency-Check**. | **OWASP ASVS v4.0.3** (*V2.2.1*: anti-automation), **OWASP Top 10:2021** (*A06*, *A07*), **CVSS v3.1** (*High* $\ge 7{,}0$, *Critical* $\ge 9{,}0$). |
 
-### 3.2 Verifikacija metrik preostalih članov
-> `[TODO – izpolni Luka Grobelnik za M-FS-2 in M-PE-1..3]`
->
+### 3.2 Verifikacija metrik `M-FS-2` in `M-PE-1..3` (Luka Grobelnik)
+
+| Metrika | Ali res meri izbrano podkarakteristiko? *(+ omejitev)* | Ali jo je mogoče izmeriti na FixItNow? | Na čem temelji mejna vrednost (vir)? |
+| :--- | :--- | :--- | :--- |
+| **`M-FS-2`**<br>*Functional correctness* | **Da**, preverja pravilnost izhodov, izračunov (razdalje, IBAN MOD-97, račun $\ge 1{,}00\text{ €}$) in prehodov stanj zahtevkov. *Omejitev:* zajema izbran nabor 9 scenarijev `TS-01`–`TS-09` in obstoječih testov enot; ne pokrije vseh robnih kombinacij ali zunanjih integracij v živo (Stripe/Gemini/Brevo). | **Da**, z E2E testi Playwright (`frontend/e2e/ts01..ts06`) in Cypress (`frontend/cypress/e2e/ts07..ts09`) na lokalnem sistemu ter zalednimi testi (`./mvnw test`). | **ISO/IEC 25023:2016** (*FCr-1*, ideal $1{,}0$), **ISO/IEC/IEEE 29119-3:2021** in ničelna toleranca za kritične poslovne napake ($N_{\text{crit}} = 0$). |
+| **`M-PE-1`**<br>*Time behaviour* | **Da**, s $p(95)$ meri odzivnost in repne zakasnitve (*tail latency*) za branje, CPU-intenzivno prijavo (BCrypt) in pisanje. *Omejitev:* meri le zaledni REST API na `localhost` brez omrežne latence interneta in časa izrisa v brskalniku React (FCP/LCP). | **Da**, neposredno z obstoječo skripto `naloga4/fixitnow_k6_test.js` (`PROFILE=load`) nad zaledjem (`:8080`) in PostgreSQL (`:5433`). | **ISO/IEC 25023:2016** (*PTb-1*, *PTb-2*), **Nielsen Norman Group** prag zaznave ($< 1{,}0\text{ s}$) in SLA pragovi iz `naloga4/porocilo.md` (razd. 3.5). |
+| **`M-PE-2`**<br>*Resource utilization* | **Da**, zajame ključna ozka grla FixItNow (CPU zaradi BCrypt, JVM/PostgreSQL RAM in 10-povezavni bazen HikariCP). *Omejitev:* meritve na lokalnem gostitelju so odvisne od strojne opreme in deljenja CPU z orodjem k6; brez Spring Boot Actuatorja se bazen meri posredno prek `pg_stat_activity`. | **Da**, z vzporednim izvajanjem k6 (`PROFILE=load`), `docker stats` za `backend_postgres`, `jstat`/`pidstat` za proces `java` in poizvedbo `pg_stat_activity`. | **ISO/IEC 25023:2016** (*PRu-1*, *PRu-2*), **Google SRE** priporočila za rezervo virov ($70\text{–}80\,\%$) in nastavitve HikariCP (`maximum-pool-size: 10`) v `application.yml`. |
+| **`M-PE-3`**<br>*Capacity* | **Da**, določa zgornjo mejo sočasnih uporabnikov ($U_{\text{max}}$) in prepustnosti ($R_{\text{max}}$) pred degradacijo SLA ter odpornost na nenadne konice. *Omejitev:* k6 uporablja 30 testnih uporabnikov (`SEED_USERS`) s fiksno 1 s pavzo ter ne zajame kapacitete sočasnih povezav WebSocket/STOMP ali nalaganja datotek do 10 MB. | **Da**, z obstoječima profiloma `stress` (do 800 VUs) in `spike` (400 VUs) v `naloga4/fixitnow_k6_test.js` z izvozom `--out json`. | **ISO/IEC 25023:2016** (*PCa-1*, *PCa-2*), praksa dimenzioniranja s $3\times$ rezervo nad dnevno konico ($50 \times 3 = 150\text{ VUs}$) in profili iz `naloga4/porocilo.md`. |
+
+### 3.3 Verifikacija metrik preostalega člana
 > `[TODO – izpolni Alan Labaš za M-FS-3 in M-RE-1..3]`
 
 ---
@@ -91,9 +114,9 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 | Zaporedje | Faza in metrike | Okolje in orodja | Odgovorni |
 | :---: | :--- | :--- | :--- |
 | **1** | Priprava čistega okolja in podatkov | Docker PostgreSQL (`:5433`), Spring Boot (`:8080`), React/Vite (`:5173`), `seed_api.py` | Vsi |
-| **2** | Funkcionalna ustreznost (`M-FS-1..3`) | Čista baza; RTM `F-01`–`F-08`, scenariji `TS-01`–`TS-09` | Jan, Luka, Alan |
+| **2** | Funkcionalna ustreznost (`M-FS-1..3`) | Čista baza; RTM `F-01`–`F-08`, scenariji `TS-01`–`TS-09` (Playwright/Cypress), `./mvnw test` | Jan, Luka, Alan |
 | **3** | Varnost (`M-SE-1..3`) | Čista baza; `fixitnow_security_test.py`, OWASP ZAP, `npm audit`, Dependency-Check | Jan |
-| **4** | Zmogljivostna učinkovitost (`M-PE-1..3`) | Ponastavljena baza; Grafana k6 (`fixitnow_k6_test.js`) | Luka |
+| **4** | Zmogljivostna učinkovitost (`M-PE-1..3`) | Ponastavljena baza; Grafana k6 (`fixitnow_k6_test.js`: `load`, `stress`, `spike`), `docker stats`, `jstat`/`pidstat`, `pg_stat_activity` | Luka |
 | **5** | Zanesljivost (`M-RE-1..3`) | Ponastavljena baza (zadnje zaradi zamrznitev); Locust + Pumba | Alan |
 | **6** | Združitev ocen in končno poročilo *(Korak 5)* | Lestvica 0–2, blokirni kriteriji (`M-SE-1`, `M-SE-2`, `M-FS-2`) | Vsi |
 
@@ -102,5 +125,5 @@ Vsaka metrika dobi oceno na 3-stopenjski lestvici: **2 – Sprejemljivo**, **1 �
 ## 5. Priloga: Celoten pogovor z agentom UI
 
 - **Jan Mrkonjič:** [pogovor_jan.md](pogovor_jan.md)
-- **Luka Grobelnik:** `[TODO – dodati povezavo na pogovor_luka.md]`
+- **Luka Grobelnik:** [pogovor_luka.md](pogovor_luka.md)
 - **Alan Labaš:** `[TODO – dodati povezavo na pogovor_alan.md]`
