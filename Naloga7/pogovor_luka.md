@@ -39,7 +39,7 @@ Pregledal sem `Naloga7/porocilo.md` ter dejanske konfiguracije in testne datotek
 ### Povzetek dopolnitev v `Naloga7/porocilo.md`
 1. **`M-FS-2` (*Functional correctness*, blokirna):** formula po ISO/IEC 25023 (*FCr-1*) glede na delež uspešnih preverjanj v scenarijih `TS-01`–`TS-09` proti živemu zaledju in v zalednih testih poslovne logike (`./mvnw test`), z ločenim štetjem kritičnih domenskih napak $N_{\text{crit}}$.
 2. **`M-PE-1` (*Time behaviour*):** 95. percentil splošnega odzivnega časa $T_{p95}$ in ločeni $p(95)$ pragovi za iskanje, BCrypt prijavo ter ustvarjanje zahtevka pri profilu `load` (do 50 VUs).
-3. **`M-PE-2` (*Resource utilization*):** poraba CPU ($U_{\text{CPU}}$), pomnilnika / JVM kopice ($U_{\text{RAM}}$), zasedenost bazena HikariCP ($U_{\text{DB}}$) in število napak izčrpanja povezav $N_{\text{pool\_err}}$ med obremenitvenim testom (`load`), merjeno z `docker stats`, `jstat`/`pidstat` in `pg_stat_activity`.
+3. **`M-PE-2` (*Resource utilization*):** poraba CPU ($U_{\text{CPU}}$), pomnilnika / JVM kopice ($U_{\text{RAM}}$), zasedenost bazena HikariCP ($U_{\text{DB}}$) in število napak izčrpanja povezav $N_{\text{pool}}$ med obremenitvenim testom (`load`), merjeno z `docker stats`, `jstat`/`pidstat` in `pg_stat_activity`.
 4. **`M-PE-3` (*Capacity*):** največje število sočasnih uporabnikov ($U_{\text{max}}$) in prepustnost ($R_{\text{max}}$ v req/s) znotraj SLA mej pri profilu `stress` ter preživetje sunka `spike` (400 VUs) brez sesutja JVM.
 5. **Razdelek `3.2` (Kritična verifikacija):** tabela za `M-FS-2` in `M-PE-1..3` z odgovori na vsa tri vprašanja, omejitvami in viri (ISO/IEC 25023:2016, ISO/IEC/IEEE 29119-3:2021, Nielsen Norman Group, Google SRE, SLA iz `naloga4/porocilo.md`).
 
@@ -61,7 +61,7 @@ V tabeli za načrt izvedbe (razdelek 4) pri fazah 2 in 4 dodaj še orodja, ki ji
 
 Vse tri popravke sem vnesel v `Naloga7/porocilo.md`:
 
-- **`M-FS-2`:** jasno so opredeljene kritične domenske napake $N_{\text{crit}}$ (IBAN MOD-97, minimalni znesek računa $\ge 1{,}00\text{ €}$, prehodi stanj zahtevka, prostorsko filtriranje/razvrščanje, blokada ocenjevanja pred `COMPLETED`), medtem ko nekritična odstopanja prikaza ali besedila pri $95\,\% \le X_{\text{FCr}} < 100\,\%$ in $N_{\text{crit}} = 0$ dobijo oceno `1` (*Pogojno sprejemljivo*).
+- **`M-FS-2`:** jasno so opredeljene kritične domenske napake $N_{\text{crit}}$ (IBAN MOD-97, minimalni znesek računa $\ge 1{,}00$ €, prehodi stanj zahtevka, prostorsko filtriranje/razvrščanje, blokada ocenjevanja pred `COMPLETED`), medtem ko nekritična odstopanja prikaza ali besedila pri $95\,\% \le X_{\text{FCr}} < 100\,\%$ in $N_{\text{crit}} = 0$ dobijo oceno `1` (*Pogojno sprejemljivo*).
 - **`M-PE-1` in `M-PE-3`:** `M-PE-1` pokriva izključno $p(95)$ odzivne čase v profilu `PROFILE=load` (do 50 VUs), `M-PE-3` pa zgornjo mejo sočasnih uporabnikov ($U_{\text{max}}$) in prepustnost ($R_{\text{max}}$) v profilu `PROFILE=stress` (do 800 VUs) ter preživetje sunka `PROFILE=spike` (400 VUs).
 - **Razdelek `4` (Okvirni načrt izvedbe):** v 2. fazi so dodani `Playwright/Cypress` in `./mvnw test`, v 4. fazi pa k6 profili (`load`, `stress`, `spike`) ter `docker stats`, `jstat`/`pidstat` in `pg_stat_activity`. Dolžina in slog sta usklajena z Janovim delom.
 
