@@ -1,0 +1,11 @@
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium] › e2e/ts01-browse-saved-providers.spec.ts:9:3 › TS-01: Večkriterijsko iskanje mojstrov, zemljevid in priljubljeni mojstri (Saved Providers) › izvede celoten tok iskanja, filtriranja, razvrščanja, prikaza zemljevida ter shranjevanja in odstranjevanja mojstra (4.6s)
+  ✓  2 [chromium] › e2e/ts02-ticket-lifecycle-reviews.spec.ts:10:3 › TS-02: Življenjski cikel naročila, izdaja računa, PDF prenos in oddaja ocene › izvede celoten življenjski cikel zahtevka FIX-0042 med naročnikom in mojstrom ter upravljanje ocen (3.2s)
+  ✓  3 [chromium] › e2e/ts03-realtime-chat-notifications.spec.ts:9:3 › TS-03: Klepet v realnem času (WebSocket/STOMP), urejanje sporočil in obvestila › izvede dvosmerni klepet v živo, urejanje in brisanje sporočil ter upravljanje obvestil (1.8s)
+  ✓  4 [chromium] › e2e/ts04-auth-register-2fa.spec.ts:8:3 › TS-04: Registracija uporabnika/izvajalca, preverjanje moči gesla ter prijava z 2FA TOTP › izvede izbiro vloge, validacijo gesla in pogojev uporabe, registracijo stranke in izvajalca ter prijavo z 2FA TOTP kodo (2.2s)
+  ✓  5 [chromium] › e2e/ts05-create-cancel-ticket.spec.ts:14:3 › TS-05: Ustvarjanje novega zahtevka z validacijo polj, sliko, izbiro izvajalca ter preklic zahtevka › preveri validacijo praznega obrazca, izpolni zahtevek s sliko, lokacijo, izvajalcem in terminom ter prekliče ustvarjeni zahtevek FIX-0088 (2.5s)
+  ✓  6 [chromium] › e2e/ts06-profile-locations-delete-account.spec.ts:9:3 › TS-06: Upravljanje uporabniškega profila, dodajanje lokacij, sprememba gesla in mehki izbris računa › pregleduje profil, doda privzeto lokacijo, posodobi osebne podatke in geslo ter preveri blokado in izvedbo mehkega izbrisa računa (1.9s)
+
+  6 passed (16.9s)

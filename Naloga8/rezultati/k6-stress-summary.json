@@ -1,0 +1,263 @@
+{
+    "metrics": {
+        "http_req_failed": {
+            "fails": 46478,
+            "passes": 0,
+            "thresholds": {
+                "rate<0.05": false
+            },
+            "value": 0
+        },
+        "data_sent": {
+            "count": 10866290,
+            "rate": 35322.94942655302
+        },
+        "data_received": {
+            "count": 275246160,
+            "rate": 894740.1725458202
+        },
+        "http_reqs": {
+            "count": 46478,
+            "rate": 151.08560911289237
+        },
+        "http_req_connecting": {
+            "avg": 0.007071484143035415,
+            "min": 0,
+            "med": 0,
+            "max": 11.403948,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_receiving": {
+            "avg": 0.12223576616893995,
+            "min": 0.010998,
+            "med": 0.0743405,
+            "max": 12.693868,
+            "p(90)": 0.20675810000000014,
+            "p(95)": 0.33301205000000017
+        },
+        "iteration_duration": {
+            "p(90)": 27184.680774,
+            "p(95)": 28698.6539075,
+            "avg": 14067.450907391003,
+            "min": 3237.182687,
+            "med": 12283.987946,
+            "max": 40956.110727
+        },
+        "http_req_blocked": {
+            "avg": 0.012988356362149874,
+            "min": 0.000667,
+            "med": 0.004043,
+            "max": 11.46065,
+            "p(90)": 0.007225,
+            "p(95)": 0.00852515
+        },
+        "login_duration": {
+            "max": 12346.569186,
+            "p(90)": 7131.789035000002,
+            "p(95)": 8512.938654399997,
+            "avg": 2822.100774200478,
+            "min": 223.415588,
+            "med": 1853.785192,
+            "thresholds": {
+                "p(95)<2500": true
+            }
+        },
+        "vus": {
+            "max": 800,
+            "value": 18,
+            "min": 2
+        },
+        "vus_max": {
+            "value": 800,
+            "min": 800,
+            "max": 800
+        },
+        "iterations": {
+            "count": 7431,
+            "rate": 24.155883672229944
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(95)": 7393.426390750001,
+            "avg": 1772.4835072714923,
+            "min": 0.399882,
+            "med": 693.429725,
+            "max": 12449.358406,
+            "p(90)": 5613.362838100001
+        },
+        "http_req_tls_handshaking": {
+            "p(90)": 0,
+            "p(95)": 0,
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0
+        },
+        "create_ticket_duration": {
+            "p(90)": 3588.8443467999987,
+            "p(95)": 6395.858945849994,
+            "avg": 1015.5448491329391,
+            "min": 1.966718,
+            "med": 98.9435975,
+            "max": 12449.358406,
+            "thresholds": {
+                "p(95)<1800": true
+            }
+        },
+        "http_req_duration": {
+            "p(90)": 5613.362838100001,
+            "p(95)": 7393.426390750001,
+            "avg": 1772.4835072714923,
+            "min": 0.399882,
+            "med": 693.429725,
+            "max": 12449.358406,
+            "thresholds": {
+                "p(95)<1500": true,
+                "p(99)<3000": true
+            }
+        },
+        "http_req_sending": {
+            "avg": 0.01652332406730071,
+            "min": 0.002503,
+            "med": 0.012957,
+            "max": 9.882791,
+            "p(90)": 0.023648500000000017,
+            "p(95)": 0.029434
+        },
+        "http_req_waiting": {
+            "avg": 1772.3447481812511,
+            "min": 0.359957,
+            "med": 693.179073,
+            "max": 12449.266802,
+            "p(90)": 5613.284253500002,
+            "p(95)": 7393.363208750001
+        },
+        "business_error_rate": {
+            "fails": 14874,
+            "passes": 0,
+            "value": 0
+        },
+        "checks": {
+            "passes": 61352,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.90": false
+            },
+            "value": 1
+        },
+        "group_duration": {
+            "avg": 3692.603801797791,
+            "min": 3.101816,
+            "med": 2501.297184,
+            "max": 20590.808382,
+            "p(90)": 9336.706103200006,
+            "p(95)": 11329.986079100001
+        },
+        "search_duration": {
+            "p(95)": 1450.7426481999996,
+            "avg": 477.3321399626194,
+            "min": 1.85496,
+            "med": 235.79105,
+            "max": 10792.595577,
+            "p(90)": 923.6286872000014,
+            "thresholds": {
+                "p(95)<1000": true
+            }
+        }
+    },
+    "root_group": {
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "ST-01: Javno brskanje in iskanje izvajalcev": {
+                "checks": {
+                    "javna statistika vrne 200 OK": {
+                        "name": "javna statistika vrne 200 OK",
+                        "path": "::ST-01: Javno brskanje in iskanje izvajalcev::javna statistika vrne 200 OK",
+                        "id": "c86677a0f18756be14d25a0c473fa5bf",
+                        "passes": 7437,
+                        "fails": 0
+                    },
+                    "kategorije vrnejo 200 OK": {
+                        "name": "kategorije vrnejo 200 OK",
+                        "path": "::ST-01: Javno brskanje in iskanje izvajalcev::kategorije vrnejo 200 OK",
+                        "id": "8cc8487e1842dcd5a37a31278a0b47b4",
+                        "passes": 7437,
+                        "fails": 0
+                    },
+                    "iskanje izvajalcev vrne 200 OK": {
+                        "passes": 7437,
+                        "fails": 0,
+                        "name": "iskanje izvajalcev vrne 200 OK",
+                        "path": "::ST-01: Javno brskanje in iskanje izvajalcev::iskanje izvajalcev vrne 200 OK",
+                        "id": "d22a06a513ec744510af09e5b8dff34a"
+                    },
+                    "odgovor vsebuje paginirano polje content": {
+                        "name": "odgovor vsebuje paginirano polje content",
+                        "path": "::ST-01: Javno brskanje in iskanje izvajalcev::odgovor vsebuje paginirano polje content",
+                        "id": "5a25d5611f722d5b5aeedab7f8dc01e6",
+                        "passes": 7437,
+                        "fails": 0
+                    }
+                },
+                "name": "ST-01: Javno brskanje in iskanje izvajalcev",
+                "path": "::ST-01: Javno brskanje in iskanje izvajalcev",
+                "id": "228d8abfea885248dc99fc0e4a3c9fb7",
+                "groups": {}
+            },
+            "ST-02: Prijava uporabnika in pridobitev profila": {
+                "checks": {
+                    "prijava vrne 200 OK": {
+                        "passes": 7437,
+                        "fails": 0,
+                        "name": "prijava vrne 200 OK",
+                        "path": "::ST-02: Prijava uporabnika in pridobitev profila::prijava vrne 200 OK",
+                        "id": "901996626ee6957d3e5c970b5d3d6d32"
+                    },
+                    "odgovor vsebuje accessToken": {
+                        "passes": 7437,
+                        "fails": 0,
+                        "name": "odgovor vsebuje accessToken",
+                        "path": "::ST-02: Prijava uporabnika in pridobitev profila::odgovor vsebuje accessToken",
+                        "id": "5abe8a82ec221efd815d3c2e88c8904a"
+                    }
+                },
+                "name": "ST-02: Prijava uporabnika in pridobitev profila",
+                "path": "::ST-02: Prijava uporabnika in pridobitev profila",
+                "id": "80717e07ad37fc86cdecf225b831b3f1",
+                "groups": {}
+            },
+            "ST-03: Obvestila in upravljanje zahtevkov": {
+                "groups": {},
+                "checks": {
+                    "neprebrana obvestila vrnejo 200 OK": {
+                        "id": "74b8ff4ea9a637ed370281dfadf4a029",
+                        "passes": 7437,
+                        "fails": 0,
+                        "name": "neprebrana obvestila vrnejo 200 OK",
+                        "path": "::ST-03: Obvestila in upravljanje zahtevkov::neprebrana obvestila vrnejo 200 OK"
+                    },
+                    "seznam zahtevkov vrne 200 OK": {
+                        "name": "seznam zahtevkov vrne 200 OK",
+                        "path": "::ST-03: Obvestila in upravljanje zahtevkov::seznam zahtevkov vrne 200 OK",
+                        "id": "bc12bb9e7c1018250dc8bf496cc10c07",
+                        "passes": 7435,
+                        "fails": 0
+                    },
+                    "ustvarjanje zahtevka vrne 201 Created": {
+                        "name": "ustvarjanje zahtevka vrne 201 Created",
+                        "path": "::ST-03: Obvestila in upravljanje zahtevkov::ustvarjanje zahtevka vrne 201 Created",
+                        "id": "d686d2e7e11425acd28c6fcd9f42b52a",
+                        "passes": 1858,
+                        "fails": 0
+                    }
+                },
+                "name": "ST-03: Obvestila in upravljanje zahtevkov",
+                "path": "::ST-03: Obvestila in upravljanje zahtevkov",
+                "id": "74e2b739353d31313ddcf59f8f8e0ae9"
+            }
+        },
+        "checks": {}
+    }
+}

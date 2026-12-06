@@ -1,0 +1,258 @@
+╔══════════════════════════════════════════════════════════╗
+║         FixItNow – API seed  (Maribor region, SLO)       ║
+╚══════════════════════════════════════════════════════════╝
+  Target : http://localhost:8080
+  Admin  : luka1.grobelnik@gmail.com
+
+────────────────────────────────────────────────────────────
+STEP 0 – Verifying admin login
+────────────────────────────────────────────────────────────
+  ✔  Logged in as admin (luka1.grobelnik@gmail.com)
+
+────────────────────────────────────────────────────────────
+STEP 1 – Creating 50 providers directly in the database
+         (bypasses geocoding – uses pre-calculated coordinates)
+────────────────────────────────────────────────────────────
+  ✔  [01/50] Barbara Rant <barbara.rant@izvajalec.si>  Gornja Radgona  (IT_SUPPORT) 📷
+  ✔  [02/50] Peter Štefanič <peter.stefanic@izvajalec.si>  Radlje ob Dravi  (APPLIANCE_REPAIR)
+  ✔  [03/50] Miha Majcen <miha.majcen@izvajalec.si>  Lenart  (IT_SUPPORT)
+  ✔  [04/50] Janez Novak <janez.novak@izvajalec.si>  Radlje ob Dravi  (TUTORING, APPLIANCE_REPAIR)
+  ✔  [05/50] Primož Hribar <primoz.hribar@izvajalec.si>  Lenart  (IT_SUPPORT, CLEANING, APPLIANCE_REPAIR) 📷
+  ✔  [06/50] Sandra Kerec <sandra.kerec@izvajalec.si>  Velenje  (ELECTRICAL)
+  ✔  [07/50] Gregor Sušnik <gregor.susnik@izvajalec.si>  Lenart  (TUTORING, GARDENING, ELECTRICAL)
+  ✔  [08/50] Mateja Horvat <mateja.horvat@izvajalec.si>  Ruše  (PLUMBING) 📷
+  ✔  [09/50] Mojca Štefanič <mojca.stefanic@izvajalec.si>  Lenart  (ROOFING, ELECTRICAL) 📷
+  ✔  [10/50] Urban Krajnc <urban.krajnc@izvajalec.si>  Radlje ob Dravi  (PEST_CONTROL, APPLIANCE_REPAIR) 📷
+  ✔  [11/50] Lidija Potočnik <lidija.potocnik@izvajalec.si>  Ormož  (HVAC)
+  ✔  [12/50] Gregor Veber <gregor.veber@izvajalec.si>  Maribor  (CLEANING, APPLIANCE_REPAIR)
+  ✔  [13/50] Janez Krajnc <janez.krajnc@izvajalec.si>  Šentjur  (ROOFING, CLEANING) 📷
+  ✔  [14/50] Renata Gašparič <renata.gasparic@izvajalec.si>  Ljutomer  (ROOFING, PLUMBING, CLEANING)
+  ✔  [15/50] Barbara Majcen <barbara.majcen@izvajalec.si>  Radlje ob Dravi  (OTHER)
+  ✔  [16/50] Sandra Potočnik <sandra.potocnik@izvajalec.si>  Gornja Radgona  (CARPENTRY, GARDENING)
+  ✔  [17/50] Matej Majcen <matej.majcen@izvajalec.si>  Slovenj Gradec  (HVAC)
+  ✔  [18/50] Goran Krajnc <goran.krajnc@izvajalec.si>  Ptuj  (PLUMBING)
+  ✔  [19/50] Matej Potočnik <matej.potocnik@izvajalec.si>  Gornja Radgona  (IT_SUPPORT, CLEANING) 📷
+  ✔  [20/50] Eva Zupančič <eva.zupancic@izvajalec.si>  Murska Sobota  (PEST_CONTROL) 📷
+  ✔  [21/50] Boštjan Gašparič <bostjan.gasparic@izvajalec.si>  Slovenj Gradec  (MOVING)
+  ✔  [22/50] Nuša Oblak <nusa.oblak@izvajalec.si>  Ljutomer  (TUTORING, CARPENTRY)
+  ✔  [23/50] Metka Kovačič <metka.kovacic@izvajalec.si>  Ptuj  (PEST_CONTROL, PAINTING) 📷
+  ✔  [24/50] Lidija Kokol <lidija.kokol@izvajalec.si>  Radlje ob Dravi  (ELECTRICAL, PAINTING, GARDENING)
+  ✔  [25/50] Tomaž Ferlinc <tomaz.ferlinc@izvajalec.si>  Celje  (MOVING, GARDENING, ELECTRICAL)
+  ✔  [26/50] Peter Fras <peter.fras@izvajalec.si>  Ormož  (HVAC, APPLIANCE_REPAIR) 📷
+  ✔  [27/50] Darja Gašparič <darja.gasparic@izvajalec.si>  Radlje ob Dravi  (CARPENTRY)
+  ✔  [28/50] Lea Veber <lea.veber@izvajalec.si>  Ormož  (LOCKSMITH, PLUMBING, APPLIANCE_REPAIR)
+  ✔  [29/50] Jernej Fras <jernej.fras@izvajalec.si>  Radlje ob Dravi  (ROOFING, CLEANING, PAINTING)
+  ✔  [30/50] Tadej Vukovic <tadej.vukovic@izvajalec.si>  Radlje ob Dravi  (ELECTRICAL, PAINTING, CARPENTRY)
+  ✔  [31/50] Andrej Škorjanc <andrej.skorjanc@izvajalec.si>  Ljutomer  (MOVING)
+  ✔  [32/50] Luka Pušnik <luka.pusnik@izvajalec.si>  Slovenj Gradec  (PEST_CONTROL, CLEANING, APPLIANCE_REPAIR) 📷
+  ✔  [33/50] Valter Fras <valter.fras@izvajalec.si>  Gornja Radgona  (PLUMBING, GARDENING)
+  ✔  [34/50] Nejc Fras <nejc.fras@izvajalec.si>  Murska Sobota  (CLEANING, CARPENTRY)
+  ✔  [35/50] Miha Oblak <miha.oblak@izvajalec.si>  Slovenska Bistrica  (PAINTING)
+  ✔  [36/50] Urban Žnidarič <urban.znidaric@izvajalec.si>  Šmarje pri Jelšah  (ROOFING)
+  ✔  [37/50] Klemen Gašparič <klemen.gasparic@izvajalec.si>  Ptuj  (IT_SUPPORT, CLEANING, PLUMBING) 📷
+  ✔  [38/50] Luka Škorjanc <luka.skorjanc@izvajalec.si>  Slovenska Bistrica  (GARDENING, PAINTING, ELECTRICAL)
+  ✔  [39/50] Valter Herič <valter.heric@izvajalec.si>  Slovenj Gradec  (CLEANING, ELECTRICAL)
+  ✔  [40/50] Simon Sušnik <simon.susnik@izvajalec.si>  Murska Sobota  (OTHER, CLEANING) 📷
+  ✔  [41/50] Igor Toplak <igor.toplak@izvajalec.si>  Šmarje pri Jelšah  (PAINTING, APPLIANCE_REPAIR) 📷
+  ✔  [42/50] Lea Fras <lea.fras@izvajalec.si>  Slovenj Gradec  (ELECTRICAL, CARPENTRY, PAINTING)
+  ✔  [43/50] Primož Štuhec <primoz.stuhec@izvajalec.si>  Ruše  (CLEANING)
+  ✔  [44/50] Nina Vukovic <nina.vukovic@izvajalec.si>  Ptuj  (APPLIANCE_REPAIR, PAINTING) 📷
+  ✔  [45/50] Živa Krajnc <ziva.krajnc@izvajalec.si>  Celje  (ELECTRICAL)
+  ✔  [46/50] Tomaž Herič <tomaz.heric@izvajalec.si>  Ljutomer  (PLUMBING, APPLIANCE_REPAIR, ELECTRICAL) 📷
+  ✔  [47/50] Alenka Toplak <alenka.toplak@izvajalec.si>  Šentjur  (PAINTING, APPLIANCE_REPAIR) 📷
+  ✔  [48/50] Renato Oblak <renato.oblak@izvajalec.si>  Ljutomer  (LOCKSMITH) 📷
+  ✔  [49/50] Marko Žnidarič <marko.znidaric@izvajalec.si>  Ormož  (CLEANING, GARDENING, PAINTING)
+  ✔  [50/50] Valter Divjak <valter.divjak@izvajalec.si>  Ruše  (IT_SUPPORT, CLEANING)
+
+  → 50 / 50 providers created.
+
+────────────────────────────────────────────────────────────
+STEP 2 – Registering 50 users via the API
+────────────────────────────────────────────────────────────
+  ✔  [01/50] Igor Kolar <igor.kolar@mail.si>
+  ✔  [02/50] Alenka Breznik <alenka.breznik@mail.si>
+  ✔  [03/50] Katja Mlakar <katja.mlakar@mail.si>
+  ✔  [04/50] Lea Vukovic <lea.vukovic@mail.si>
+  ✔  [05/50] Barbara Ferlinc <barbara.ferlinc@mail.si>
+  ✔  [06/50] Petra Žagar <petra.zagar@mail.si>
+  ✔  [07/50] Katja Gaberc <katja.gaberc@mail.si>
+  ✔  [08/50] Valter Novak <valter.novak@mail.si>
+  ✔  [09/50] Janez Fras <janez.fras@mail.si>
+  ✔  [10/50] Sara Štuhec <sara.stuhec@mail.si>
+  ✔  [11/50] Helena Vukovic <helena.vukovic@mail.si>
+  ✔  [12/50] Primož Krajnc <primoz.krajnc@mail.si>
+  ✔  [13/50] Karmen Majcen <karmen.majcen@mail.si>
+  ✔  [14/50] Marko Vukovic <marko.vukovic@mail.si>
+  ✔  [15/50] Živa Meznarič <ziva.meznaric@mail.si>
+  ✔  [16/50] Matic Mlakar <matic.mlakar@mail.si>
+  ✔  [17/50] Ana Ferlinc <ana.ferlinc@mail.si>
+  ✔  [18/50] Eva Žnidarič <eva.znidaric@mail.si>
+  ✔  [19/50] Katja Vogel <katja.vogel@mail.si>
+  ✔  [20/50] Lea Leskovec <lea.leskovec@mail.si>
+  ✔  [21/50] Blaž Škorjanc <blaz.skorjanc@mail.si>
+  ✔  [22/50] Igor Gašparič <igor.gasparic@mail.si>
+  ✔  [23/50] Nina Veber <nina.veber@mail.si>
+  ✔  [24/50] Špela Planinc <spela.planinc@mail.si>
+  ✔  [25/50] Jure Potočnik <jure.potocnik@mail.si>
+  ✔  [26/50] Simona Škorjanc <simona.skorjanc@mail.si>
+  ✔  [27/50] Simona Planinc <simona.planinc@mail.si>
+  ✔  [28/50] Ana Leskovec <ana.leskovec@mail.si>
+  ✔  [29/50] Valter Herič <valter.heric@mail.si>
+  ✔  [30/50] Žiga Vukovic <ziga.vukovic@mail.si>
+  ✔  [31/50] Marko Kokol <marko.kokol@mail.si>
+  ✔  [32/50] Mateja Ferlinc <mateja.ferlinc@mail.si>
+  ✔  [33/50] Aleš Fras <ales.fras@mail.si>
+  ✔  [34/50] Dejan Oblak <dejan.oblak@mail.si>
+  ✔  [35/50] Miha Divjak <miha.divjak@mail.si>
+  ✔  [36/50] Renata Škorjanc <renata.skorjanc@mail.si>
+  ✔  [37/50] Ines Cafuta <ines.cafuta@mail.si>
+  ✔  [38/50] Jernej Veber <jernej.veber@mail.si>
+  ✔  [39/50] Nuša Vogel <nusa.vogel@mail.si>
+  ✔  [40/50] Maja Majcen <maja.majcen@mail.si>
+  ✔  [41/50] Borut Breznik <borut.breznik@mail.si>
+  ✔  [42/50] Dejan Toplak <dejan.toplak@mail.si>
+  ✔  [43/50] Lidija Fras <lidija.fras@mail.si>
+  ✔  [44/50] Nina Škorjanc <nina.skorjanc@mail.si>
+  ✔  [45/50] Jure Potočnik <jure.potocnik2@mail.si>
+  ✔  [46/50] Metka Breznik <metka.breznik@mail.si>
+  ✔  [47/50] Aleš Kolar <ales.kolar@mail.si>
+  ✔  [48/50] Dejan Kokol <dejan.kokol@mail.si>
+  ✔  [49/50] Mateja Vukovic <mateja.vukovic@mail.si>
+  ✔  [50/50] Rok Vrečko <rok.vrecko@mail.si>
+
+  → 50 / 50 users registered.
+
+────────────────────────────────────────────────────────────
+STEP 3 – Activating user accounts in the database
+────────────────────────────────────────────────────────────
+  ✔  Activated 0 user account(s).
+
+────────────────────────────────────────────────────────────
+STEP 4 – Setting profile pictures for ~30 % of users
+────────────────────────────────────────────────────────────
+  ✔  Profile picture set for marko.vukovic@mail.si
+  ✔  Profile picture set for matic.mlakar@mail.si
+  ✔  Profile picture set for igor.gasparic@mail.si
+  ✔  Profile picture set for simona.planinc@mail.si
+  ✔  Profile picture set for ana.leskovec@mail.si
+  ✔  Profile picture set for renata.skorjanc@mail.si
+  ✔  Profile picture set for lidija.fras@mail.si
+  ✔  Profile picture set for nina.skorjanc@mail.si
+  ✔  Profile picture set for ales.kolar@mail.si
+
+  → 9 profile picture(s) set.
+
+────────────────────────────────────────────────────────────
+STEP 5 – Creating 100 tickets
+────────────────────────────────────────────────────────────
+  Logging in users …
+  ✔  [001/100] [CRITICAL] Namestitev LED luči v hodniku  [1 img]  (Maribor)
+  ✔  [002/100] [MEDIUM] Ključ se je zlomil v ključavnici  (Slovenska Bistrica)
+  ✔  [003/100] [MEDIUM] Varovalka se stalno izklopi  [1 img]  (Lenart)
+  ✔  [004/100] [MEDIUM] Kemija za 2. letnik srednje šole  (Velenje)
+  ✔  [005/100] [MEDIUM] Zamenjava pipe v kuhinji  (Slovenska Bistrica)
+  ✔  [006/100] [LOW] Tesnenje okrog dimnika  (Maribor)
+  ✔  [007/100] [MEDIUM] Namestitev namakalnega sistema  (Ruše)
+  ✔  [008/100] [HIGH] Pečica se ne ogreje pravilno  (Ljutomer)
+  ✔  [009/100] [CRITICAL] Čiščenje strešnih oken  (Radlje ob Dravi)
+  ✔  [010/100] [MEDIUM] Interfon ne deluje  [2 img]  (Šentjur)
+  ✔  [011/100] [LOW] Čiščenje po gradbenih delih  (Celje)
+  ✔  [012/100] [MEDIUM] Čiščenje prezračevalnega kanala  (Murska Sobota)
+  ✔  [013/100] [MEDIUM] Čiščenje strešnih oken  [3 img]  (Slovenj Gradec)
+  ✔  [014/100] [CRITICAL] Zamenjava razpokanih strešnikov  (Šmarje pri Jelšah)
+  ✔  [015/100] [HIGH] Obnova izgubljenih podatkov  [2 img]  (Maribor)
+  ✔  [016/100] [MEDIUM] Interfon ne deluje  [2 img]  (Velenje)
+  ✔  [017/100] [LOW] Montaža police v otroški sobi  (Šmarje pri Jelšah)
+  ✔  [018/100] [LOW] Kemija za 2. letnik srednje šole  (Ptuj)
+  ✔  [019/100] [MEDIUM] Selitev s sestavljanjem pohištva  [1 img]  (Maribor)
+  ✔  [020/100] [MEDIUM] Montaža police v otroški sobi  (Ljutomer)
+  ✔  [021/100] [MEDIUM] Popravilo WC kotličke  (Gornja Radgona)
+  ✔  [022/100] [CRITICAL] Spomladanski rez sadnega drevja  [1 img]  (Šmarje pri Jelšah)
+  ✔  [023/100] [LOW] Sršenovo gnezdo v podstrešju  (Velenje)
+  ✔  [024/100] [MEDIUM] Podgane v kleti  [1 img]  (Velenje)
+  ✔  [025/100] [MEDIUM] Sušilni stroj oddaja glasen zvok  (Radlje ob Dravi)
+  ✔  [026/100] [MEDIUM] Zamenjava pipe v kuhinji  [2 img]  (Lenart)
+  ✔  [027/100] [CRITICAL] Zamenjava termostatnega ventila  (Ormož)
+  ✔  [028/100] [MEDIUM] Kolonija mravelj v kuhinji  (Lenart)
+  ✔  [029/100] [HIGH] Montaža žaluzij  [3 img]  (Ljutomer)
+  ✔  [030/100] [LOW] Miši kljub pastim  (Slovenska Bistrica)
+  ✔  [031/100] [MEDIUM] Transport velikega kavča  (Ruše)
+  ✔  [032/100] [MEDIUM] Varnostni sef se ne odpre  [2 img]  (Ptuj)
+  ✔  [033/100] [HIGH] Obnova zunanje fasade  [3 img]  (Celje)
+  ✔  [034/100] [MEDIUM] Montaža police v otroški sobi  (Slovenska Bistrica)
+  ✔  [035/100] [HIGH] Pleskanje skupnega stopnišča  (Ruše)
+  ✔  [036/100] [CRITICAL] Popravilo žičene ograje  (Murska Sobota)
+  ✔  [037/100] [LOW] Namestitev sistema Windows 11  (Šmarje pri Jelšah)
+  ✔  [038/100] [MEDIUM] Prenosni računalnik se ne prižge  (Slovenj Gradec)
+  ✔  [039/100] [MEDIUM] Nastavitev domačega omrežja  [2 img]  (Gornja Radgona)
+  ✔  [040/100] [LOW] Obnova izgubljenih podatkov  (Šmarje pri Jelšah)
+  ✔  [041/100] [MEDIUM] Sušilni stroj oddaja glasen zvok  (Maribor)
+  ✔  [042/100] [LOW] Fizika za maturo  (Velenje)
+  ✔  [043/100] [LOW] Montaža snegobrana  (Maribor)
+  ✔  [044/100] [CRITICAL] Ključ se je zlomil v ključavnici  (Lenart)
+  ✔  [045/100] [LOW] Popravilo WC kotličke  (Murska Sobota)
+  ✔  [046/100] [MEDIUM] Tesnenje okrog dimnika  (Celje)
+  ✔  [047/100] [LOW] Angleščina za nivo B2/C1  [1 img]  (Ptuj)
+  ✔  [048/100] [MEDIUM] Pomivalni stroj pušča vodo  (Maribor)
+  ✔  [049/100] [MEDIUM] Dostava gospodinjskih aparatov  [3 img]  (Šentjur)
+  ✔  [050/100] [LOW] Namestitev sistema Windows 11  [2 img]  (Lenart)
+  ✔  [051/100] [CRITICAL] Pralni stroj ne odtaka  [1 img]  (Šentjur)
+  ✔  [052/100] [HIGH] Zamenjava ključavnice po vlomu  (Maribor)
+  ✔  [053/100] [MEDIUM] Zamenjava razpokanih strešnikov  (Radlje ob Dravi)
+  ✔  [054/100] [MEDIUM] Tedensko čiščenje pisarne  (Ptuj)
+  ✔  [055/100] [CRITICAL] Hladilnik ne hladi  (Ruše)
+  ✔  [056/100] [LOW] Fizika za maturo  (Radlje ob Dravi)
+  ✔  [057/100] [MEDIUM] Zamenjava ključavnice po vlomu  (Šmarje pri Jelšah)
+  ✔  [058/100] [LOW] Čiščenje prezračevalnega kanala  (Murska Sobota)
+  ✔  [059/100] [MEDIUM] Namestitev LED luči v hodniku  (Murska Sobota)
+  ✔  [060/100] [MEDIUM] Zamenjava razpokanih strešnikov  (Šmarje pri Jelšah)
+  ✔  [061/100] [HIGH] Spomladanski rez sadnega drevja  [3 img]  (Murska Sobota)
+  ✔  [062/100] [HIGH] Vgradnja garderobne omare  (Ruše)
+  ✔  [063/100] [MEDIUM] Vtičnica ne deluje v dnevni sobi  (Radlje ob Dravi)
+  ✔  [064/100] [MEDIUM] Čiščenje po gradbenih delih  (Ormož)
+  ✔  [065/100] [HIGH] Barvanje otroške sobe  [2 img]  (Ruše)
+  ✔  [066/100] [LOW] Pralni stroj ne odtaka  [2 img]  (Slovenj Gradec)
+  ✔  [067/100] [HIGH] Angleščina za nivo B2/C1  (Ormož)
+  ✔  [068/100] [HIGH] Uhajanje vode pod pultom  (Slovenj Gradec)
+  ✔  [069/100] [MEDIUM] Popravilo kuhinjske omare  [1 img]  (Šentjur)
+  ✔  [070/100] [HIGH] Zamenjava termostatnega ventila  [1 img]  (Šmarje pri Jelšah)
+  ✔  [071/100] [MEDIUM] Angleščina za nivo B2/C1  [1 img]  (Velenje)
+  ✔  [072/100] [MEDIUM] Montaža snegobrana  [3 img]  (Celje)
+  ✔  [073/100] [MEDIUM] Globinsko pranje preproge  [2 img]  (Slovenska Bistrica)
+  ✔  [074/100] [MEDIUM] Čiščenje zamašenih žlebov  (Slovenj Gradec)
+  ✔  [075/100] [LOW] Slovenščina za tujce  (Celje)
+  ✔  [076/100] [HIGH] Selitev s sestavljanjem pohištva  (Šmarje pri Jelšah)
+  ✔  [077/100] [CRITICAL] Zamenjava termostatnega ventila  [2 img]  (Murska Sobota)
+  ✔  [078/100] [MEDIUM] Tedensko čiščenje pisarne  (Slovenj Gradec)
+  ✔  [079/100] [MEDIUM] Čiščenje po gradbenih delih  (Ptuj)
+  ✔  [080/100] [MEDIUM] Generalno čiščenje po selitvi  (Slovenj Gradec)
+  ✔  [081/100] [LOW] Čiščenje strešnih oken  (Šentjur)
+  ✔  [082/100] [LOW] Odstranitev panja  (Ptuj)
+  ✔  [083/100] [MEDIUM] Hladilnik ne hladi  [1 img]  (Šmarje pri Jelšah)
+  ✔  [084/100] [CRITICAL] Popravilo žičene ograje  [2 img]  (Ljutomer)
+  ✔  [085/100] [MEDIUM] Montaža žaluzij  (Slovenj Gradec)
+  ✔  [086/100] [MEDIUM] Inštrukcije iz matematike za 8. razred  [1 img]  (Murska Sobota)
+  ✔  [087/100] [MEDIUM] Obnova zunanje fasade  [3 img]  (Ruše)
+  ✔  [088/100] [MEDIUM] Pleskanje skupnega stopnišča  (Šmarje pri Jelšah)
+  ✔  [089/100] [LOW] Popravilo dvignjenega parketa  (Radlje ob Dravi)
+  ✔  [090/100] [HIGH] Hladilnik ne hladi  (Ormož)
+  ✔  [091/100] [MEDIUM] Antikorozijska zaščita ograje  (Slovenska Bistrica)
+  ✔  [092/100] [HIGH] Montaža snegobrana  (Celje)
+  ✔  [093/100] [MEDIUM] Pralni stroj ne odtaka  (Ormož)
+  ✔  [094/100] [MEDIUM] Selitev pisarniških prostorov  [2 img]  (Slovenska Bistrica)
+  ✔  [095/100] [LOW] Zamenjava pipe v kuhinji  (Ljutomer)
+  ✔  [096/100] [CRITICAL] Pečica se ne ogreje pravilno  (Ljutomer)
+  ✔  [097/100] [LOW] Montaža police v otroški sobi  [3 img]  (Slovenska Bistrica)
+  ✔  [098/100] [HIGH] Barvanje dnevne sobe  (Maribor)
+  ✔  [099/100] [MEDIUM] Kolonija mravelj v kuhinji  [1 img]  (Velenje)
+  ✔  [100/100] [MEDIUM] Barvanje otroške sobe  (Gornja Radgona)
+
+  → 100 / 100 tickets created.
+
+════════════════════════════════════════════════════════════
+  SEED COMPLETE
+  Providers created : 50  (via DB, status=ACTIVE)
+  Users created     : 50  (via API, status=ACTIVE)
+  Common password   : Password1!
+════════════════════════════════════════════════════════════
+

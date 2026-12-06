@@ -1,0 +1,35 @@
+It looks like this is your first time using Cypress: 16.3.0
+
+❯  Verifying Cypress can run /home/luscsus/.cache/Cypress/16.3.0/Cypress
+✖  Verifying Cypress can run /home/luscsus/.cache/Cypress/16.3.0/Cypress [FAILED: Cypress failed to start.
+
+This may be due to a missing library or dependency. https://on.cypress.io/required-dependencies
+
+Please refer to the error below for more details.
+
+----------
+
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --no-sandbox
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --smoke-test
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --ping=254
+
+----------
+
+Platform: linux-x64 (Fedora Linux - 45)
+Cypress Version: 16.3.0]
+Cypress failed to start.
+
+This may be due to a missing library or dependency. https://on.cypress.io/required-dependencies
+
+Please refer to the error below for more details.
+
+----------
+
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --no-sandbox
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --smoke-test
+/home/luscsus/.cache/Cypress/16.3.0/Cypress/Cypress: bad option: --ping=254
+
+----------
+
+Platform: linux-x64 (Fedora Linux - 45)
+Cypress Version: 16.3.0
