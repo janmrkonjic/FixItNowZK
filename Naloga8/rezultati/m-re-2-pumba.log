@@ -1,0 +1,16 @@
+Backend PID: 29033
+Locust started (PID 29092) at 2026-12-07T11:48:06Z [epoch=1796644086]
+Waiting 120s for stabilization...
+NETEM_START=2026-12-07T11:50:06Z epoch=1796644206
+time="2026-12-07T11:50:06Z" level=info msg="running netem on container" command="[delay 300ms 50ms 20.00]" dports="[]" dryrun=false id=b34ffcac840adadf55f8d48a127e1a09403b7c487e0ebb3562e5bdbf00c732cf ips="[]" name=/backend_postgres sports="[]"
+time="2026-12-07T11:51:06Z" level=info msg="stopping netem on container" dports="[]" dryrun=false id=b34ffcac840adadf55f8d48a127e1a09403b7c487e0ebb3562e5bdbf00c732cf ips="[]" name=/backend_postgres sports="[]"
+NETEM_END=2026-12-07T11:51:06Z epoch=1796644266
+S_JVM=1
+  PID    RSS  %CPU %MEM
+29033 512032   4.7  2.0
+ state  | count 
+--------+-------
+ active |     1
+ idle   |    10
+(2 rows)
+

@@ -1,0 +1,77 @@
+
+[TS-01] Iskanje izvajalcev, zemljevid in priljubljeni => BREZ OBVOZA
+  - Prijava stranke (igor.kolar@mail.si) prek /login uspešna.
+  - Večkriterijsko filtriranje (Plumbing, Max €, 5+ yr) deluje v UI.
+  - Razvrščanje (Lowest price) deluje v UI.
+  - Interaktivni zemljevid Leaflet se prikaže v UI.
+  - Prazno stanje in gumb Reset delujeta v UI.
+  - Shranjevanje izvajalca (/providers/889297ea-09d1-4ee9-a3b4-7ea87cb986c9) prek gumba Save uspešno.
+  - Obstojnost priljubljenih po osvežitvi in odstranitev (00 SAVED) uspešna.
+
+[TS-07] Upravljanje koledarja izvajalca => BREZ OBVOZA
+  - Odprtje koledarja izvajalca (/profile -> Schedule) uspešno.
+  - Prost termin AVAILABLE (2026-12-08 09:00-17:00) uspešno ustvarjen v UI.
+  - Enkratni blok BREAK (2026-12-09 10:00-11:00) uspešno ustvarjen v UI.
+  - Ponavljajoča serija OFF (2026-12-10 14:00-15:00, DAILY) uspešno ustvarjena v UI.
+  - Bloki ostanejo shranjeni po osvežitvi (vidnih blokov na tedenskem pogledu: 5).
+  - Urejanje in brisanje časovnega bloka v UI uspešno.
+
+[TS-08] Bančni podatki (IBAN), Stripe Connect in izplačila => BREZ OBVOZA
+  - Neveljaven IBAN (DE89370400440532013001) pravilno zavrnjen po MOD-97 v UI.
+  - Veljaven IBAN (DE89370400440532013000) uspešno shranjen v bazo prek UI.
+  - Gumb Stripe Connect onboarding v UI prisoten: true (zunanja integracija Stripe zahteva STRIPE_SECRET_KEY v backend/.env).
+  - Ob kliku brez lokalnega STRIPE_SECRET_KEY sistem vrne nadzorovano obvestilo: true.
+  - Stran izplačil (/dashboard/provider/payouts) deluje neposredno v UI.
+
+[TS-05] Oddaja novega zahtevka z izbiro izvajalca/termina in preklic => BREZ OBVOZA
+  - Validacija praznega obrazca /tickets/new deluje v UI.
+  - Avtokomplet naslova (Nominatim) v UI uspešno pripel koordinate.
+  - Neposredna izbira izvajalca (Barbara Rant) prek /providers z ohranitvijo vnosa uspešna.
+  - Izbira prostega termina v ProviderAvailabilityPicker uspešna.
+  - Oddaja zahtevka prek UI uspešna (HTTP 201, id=107).
+  - Preklic zahtevka #107 v UI uspešen (status CANCELLED).
+
+[TS-02] Življenjski cikel zahtevka, PDF račun in ocenjevanje => BREZ OBVOZA
+  - Izvajalec potrdil zahtevek #108 (APPROVED).
+  - Prehod v IN_TRANSIT s sledenjem v živo uspešen.
+  - Validacija minimalnega zneska (€1.00) in izdaja računa €65.00 uspešna.
+  - Prenos PDF računa v UI uspešen (Invoice-FIX-0108.pdf).
+  - Potrditev plačila in prehod v COMPLETED uspešen.
+  - Oddaja (5★), urejanje (4★) in izbris ocene izvajalca v UI uspešni.
+
+[TS-03] Klepet v realnem času (WebSocket/STOMP) in obvestila => BREZ OBVOZA
+  - Stranka poslala sporočilo v živo prek /chat (WebSocket/STOMP).
+  - Dvosmerni prenos sporočil v realnem času med dvema sejama uspešen.
+  - Urejanje sporočila v živo (sinhronizirano v obeh brskalnikih) uspešno.
+  - Mehki izbris sporočila v živo (This message was deleted) uspešen.
+  - Komponenta NotificationBell dostopna in delujoča v UI.
+
+[TS-04] Registracija, validacija gesla ter vklop in prijava z 2FA TOTP => POTREBEN OBVOZ
+  - Registracija stranke (alan.audit.1796640231656@fixitnow.si) in validacija gesla v UI uspešni.
+  - Validacija obrazca registracije izvajalca (/register/provider) deluje v UI.
+  - OBVOZ POTREBEN: na /profile in /profile/edit ni nobene UI komponente za nastavitev ali vklop 2FA TOTP (TwoFactorSetupCard/EnableCard nista vključeni v EditProfilePage.tsx; potreben je neposreden klic POST /api/v1/user/2fa/setup in /enable).
+  - Stran za vnos TOTP kode ob prijavi (/two-factor) obstaja v UI: true.
+
+[TS-06] Profil stranke, privzeta lokacija, geslo in mehki izbris računa => BREZ OBVOZA
+  - Dodajanje privzete lokacije v LocationModal uspešno.
+  - Urejanje osebnih podatkov na /profile/edit uspešno.
+  - Validacija in sprememba gesla v UI uspešna.
+  - Mehki izbris računa (Danger zone -> Delete Account) in samodejna odjava uspešna.
+
+[TS-09] Skrbniška nadzorna plošča (moderiranje, vloge, suspenz, zahtevki) => BREZ OBVOZA
+  - Skrbniški pregled izvajalcev (/dashboard/admin/providers) deluje v UI.
+  - Sprememba vloge uporabnika (CUSTOMER -> ADMIN -> CUSTOMER) uspešna.
+  - Suspenz in reaktivacija uporabnika v UI uspešna.
+  - Skrbniško urejanje prioritete/statusa zahtevka na /dashboard/admin/tickets uspešno.
+
+=== POVZETEK M-FS-3 ===
+TS-01 | BREZ OBVOZA | Iskanje izvajalcev, zemljevid in priljubljeni
+TS-07 | BREZ OBVOZA | Upravljanje koledarja izvajalca
+TS-08 | BREZ OBVOZA | Bančni podatki (IBAN), Stripe Connect in izplačila
+TS-05 | BREZ OBVOZA | Oddaja novega zahtevka z izbiro izvajalca/termina in preklic
+TS-02 | BREZ OBVOZA | Življenjski cikel zahtevka, PDF račun in ocenjevanje
+TS-03 | BREZ OBVOZA | Klepet v realnem času (WebSocket/STOMP) in obvestila
+TS-04 | POTREBEN OBVOZ | Registracija, validacija gesla ter vklop in prijava z 2FA TOTP
+TS-06 | BREZ OBVOZA | Profil stranke, privzeta lokacija, geslo in mehki izbris računa
+TS-09 | BREZ OBVOZA | Skrbniška nadzorna plošča (moderiranje, vloge, suspenz, zahtevki)
+Skupaj: 8/9 brez obvoza (88.89 %), N_obvoz=1

@@ -1,0 +1,20 @@
+Backend PID: 29375
+TICKETS_BEFORE_TEST=100
+Locust started (PID 29437) at 2026-12-07T11:53:52Z epoch=1796644432
+SCENARIO_A_PAUSE_START=2026-12-07T11:54:52Z epoch=1796644492
+time="2026-12-07T11:54:53Z" level=info msg="pausing container" dryrun=false id=253ec998434f7b1803c323c52f6a364e8493014cbe8131ac1c1c8a87a9bad6ac name=/backend_postgres
+time="2026-12-07T11:55:18Z" level=info msg="stop pausing container" dryrun=false id=253ec998434f7b1803c323c52f6a364e8493014cbe8131ac1c1c8a87a9bad6ac name=/backend_postgres
+SCENARIO_A_PAUSE_END=2026-12-07T11:55:18Z epoch=1796644518
+Waiting 90s for Scenario A recovery...
+SCENARIO_B_RESTART_START=2026-12-07T11:56:48Z epoch=1796644608
+backend_postgres
+SCENARIO_B_PG_READY=2026-12-07T11:56:48Z epoch=1796644608
+Waiting for Locust to finish...
+S_JVM=1
+TICKETS_AFTER_TEST=1503
+PG_STAT_ACTIVITY:
+ state | count 
+-------+-------
+ idle  |     7
+(1 row)
+

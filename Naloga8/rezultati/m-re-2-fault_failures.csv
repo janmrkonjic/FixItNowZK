@@ -1,0 +1,7 @@
+Method,Name,Error,Occurrences
+POST,ST-A4: POST /api/tickets,CatchResponseError('HTTP 0'),8
+GET,ST-A2: GET /api/v1/public/stats,CatchResponseError('HTTP 0'),23
+GET,ST-A2: GET /api/v1/providers/search,CatchResponseError('HTTP 0'),32
+GET,ST-A1: GET /api/v1/users/me,CatchResponseError('HTTP 0'),7
+GET,ST-A3: GET /api/notifications/unread-count,CatchResponseError('HTTP 0'),16
+GET,ST-A3: GET /api/tickets,CatchResponseError('HTTP 0'),19

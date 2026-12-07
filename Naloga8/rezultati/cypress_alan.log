@@ -1,0 +1,143 @@
+
+================================================================================
+
+  (Run Starting)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Cypress:        16.3.0                                                                         │
+  │ Browser:        Electron 150 (headless) (deprecated)                                           │
+  │ Node Version:   v26.13.1 (/opt/homebrew/Cellar/node/26.13.1_1/bin/node)                        │
+  │ Specs:          3 found (ts07-provider-calendar.cy.ts, ts08-banking-iban-payouts.cy.ts, ts09-a │
+  │                 dmin-moderation.cy.ts)                                                         │
+  │ Searched:       cypress/e2e/ts07-provider-calendar.cy.ts, cypress/e2e/ts08-banking-iban-payout │
+  │                 s.cy.ts, cypress/e2e/ts09-admin-moderation.cy.ts                               │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+Warning: The Electron browser is deprecated as a test browser and will be removed in a future version of Cypress.
+
+Switch to Chrome or another installed browser to avoid a breaking change when you upgrade.
+
+Read more about supported browsers: https://on.cypress.io/launching-browsers
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ts07-provider-calendar.cy.ts                                                    (1 of 3)
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="6.569" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-07T10:29:47" tests="0" file="cypress/e2e/ts07-provider-calendar.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TS-07: Upravljanje koledarja izvajalca in preverjanje kolizij" timestamp="2026-12-07T10:29:47" tests="1" time="6.563" failures="0">
+    <testcase name="TS-07: Upravljanje koledarja izvajalca in preverjanje kolizij ustvari, uredi in izbriše bloke ter prepreči dvojno rezervacijo termina" time="6.551" classname="ustvari, uredi in izbriše bloke ter prepreči dvojno rezervacijo termina">
+    </testcase>
+  </testsuite>
+</testsuites>
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  1                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     6 seconds                                                                        │
+  │ Spec Ran:     ts07-provider-calendar.cy.ts                                                     │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/alanlabas/Faks_3.Letnik/Zk/Vaje/FixItNowZK/frontend/cypress/screenshots/t    (2560x3198)
+     s07-provider-calendar.cy.ts/ts07-provider-calendar.png                                         
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ts08-banking-iban-payouts.cy.ts                                                 (2 of 3)
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="3.748" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-07T10:29:54" tests="0" file="cypress/e2e/ts08-banking-iban-payouts.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TS-08: Bančni podatki izvajalca (IBAN MOD-97), Stripe in pregled izplačil" timestamp="2026-12-07T10:29:54" tests="1" time="3.747" failures="0">
+    <testcase name="TS-08: Bančni podatki izvajalca (IBAN MOD-97), Stripe in pregled izplačil zavrne neveljaven IBAN, shrani veljavnega, poveže Stripe ter preveri prazna in neprazna izplačila" time="3.725" classname="zavrne neveljaven IBAN, shrani veljavnega, poveže Stripe ter preveri prazna in neprazna izplačila">
+    </testcase>
+  </testsuite>
+</testsuites>
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     3 seconds                                                                        │
+  │ Spec Ran:     ts08-banking-iban-payouts.cy.ts                                                  │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/alanlabas/Faks_3.Letnik/Zk/Vaje/FixItNowZK/frontend/cypress/screenshots/t    (2560x1440)
+     s08-banking-iban-payouts.cy.ts/ts08-iban-validation-error.png                                  
+  -  /Users/alanlabas/Faks_3.Letnik/Zk/Vaje/FixItNowZK/frontend/cypress/screenshots/t    (2560x1440)
+     s08-banking-iban-payouts.cy.ts/ts08-payouts-metka.png                                          
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────
+                                                                                                    
+  Running:  ts09-admin-moderation.cy.ts                                                     (3 of 3)
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Mocha Tests" time="4.037" tests="1" failures="0">
+  <testsuite name="Root Suite" timestamp="2026-12-07T10:29:58" tests="0" file="cypress/e2e/ts09-admin-moderation.cy.ts" time="0.000" failures="0">
+  </testsuite>
+  <testsuite name="TS-09: Skrbniška nadzorna plošča — vloge, suspenz/reaktivacija in zahtevki" timestamp="2026-12-07T10:29:58" tests="1" time="4.036" failures="0">
+    <testcase name="TS-09: Skrbniška nadzorna plošča — vloge, suspenz/reaktivacija in zahtevki upravlja vloge, suspenz in reaktivacijo uporabnika ter posodobi in izbriše zahtevek" time="4.007" classname="upravlja vloge, suspenz in reaktivacijo uporabnika ter posodobi in izbriše zahtevek">
+    </testcase>
+  </testsuite>
+</testsuites>
+
+  (Results)
+
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Tests:        1                                                                                │
+  │ Passing:      1                                                                                │
+  │ Failing:      0                                                                                │
+  │ Pending:      0                                                                                │
+  │ Skipped:      0                                                                                │
+  │ Screenshots:  2                                                                                │
+  │ Video:        false                                                                            │
+  │ Duration:     4 seconds                                                                        │
+  │ Spec Ran:     ts09-admin-moderation.cy.ts                                                      │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+
+  (Screenshots)
+
+  -  /Users/alanlabas/Faks_3.Letnik/Zk/Vaje/FixItNowZK/frontend/cypress/screenshots/t    (2560x1440)
+     s09-admin-moderation.cy.ts/ts09-admin-users-suspended.png                                      
+  -  /Users/alanlabas/Faks_3.Letnik/Zk/Vaje/FixItNowZK/frontend/cypress/screenshots/t    (2560x1440)
+     s09-admin-moderation.cy.ts/ts09-admin-tickets-updated.png                                      
+
+
+================================================================================
+
+  (Run Finished)
+
+
+       Spec                                              Tests  Passing  Failing  Pending  Skipped  
+  ┌────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ ✔  ts07-provider-calendar.cy.ts             00:06        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ts08-banking-iban-payouts.cy.ts          00:03        1        1        -        -        - │
+  ├────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ ✔  ts09-admin-moderation.cy.ts              00:04        1        1        -        -        - │
+  └────────────────────────────────────────────────────────────────────────────────────────────────┘
+    ✔  All specs passed!                        00:14        3        3        -        -        -  
+
