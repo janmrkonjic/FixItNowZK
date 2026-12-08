@@ -1,0 +1,7 @@
+FixItNow - Dodatni varnostni testi za M-SE-1 in M-SE-3 (Naloga 8)
+================================================================================
+[M-SE-1-EXTRA] GET /api/v1/users/me brez JWT -> HTTP 403 (61.0 ms) | PASSED=True
+[SETUP] 2FA enable za sec.2fa.bf@mail.si -> HTTP 200
+[SETUP] Pridobljen veljaven tempToken za 2FA brute-force (requiresTwoFactor=True)
+[M-SE-3-2FA] 20x napacna koda na POST /api/v1/auth/2fa/verify (502.0 ms) -> statusi: [400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400, 400] | RateLimited=False
+[M-SE-3-AVAIL] GET /api/v1/public/stats po brute-force -> HTTP 200 (45.2 ms) | Dostopno=True

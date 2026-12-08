@@ -1,0 +1,28 @@
+================================================================================
+FixItNow - Izvajanje sistemskih varnostnih in DAST testov (SEC-01 do SEC-05)
+================================================================================
+[SEC-01.1] PASSED                 | HTTP 200 |   29.9 ms | SQLi Boolean-based tautology v iskalniku
+[SEC-01.2] PASSED                 | HTTP 200 |   35.9 ms | SQLi UNION SELECT napad na tabelo users
+[SEC-01.3] PASSED                 | HTTP 200 |   15.8 ms | SQLi Stacked Query poskus brisanja tabele
+[SEC-01.4] PASSED                 | HTTP 200 |   40.5 ms | SQLi Time-based Blind (pg_sleep(5))
+[SEC-01.5] PASSED                 | HTTP 400 |   20.8 ms | SQLi avtentikacijski obvoz na /api/v1/auth/login
+[SEC-01.6] PASSED                 | HTTP 400 |   31.2 ms | Parameter Fuzzing (neveljaven enum in negativne meje)
+[SEC-02.1] PASSED                 | HTTP 201 |   36.9 ms | Stored XSS payload v opisu zahtevka (JSON API + nosniff zaščita)
+[SEC-02.2] VULNERABILITY (Low)    | HTTP 200 |   44.0 ms | Vnos <svg/onload=alert(1)> v uporabniško ime (PATCH /api/v1/users/me)
+[SEC-03.1] PASSED                 | HTTP 403 |    3.1 ms | Dostop do zaščitene končne točke brez JWT žetona
+[SEC-03.2] PASSED                 | HTTP 403 |   27.1 ms | Napad z nepodpisanim JWT žetonom (alg: none, role: ADMIN)
+[SEC-03.3] PASSED                 | HTTP 403 |    5.1 ms | Manipulacija vsebine JWT žetona (spremenjen claim role=ADMIN)
+[SEC-03.4] VULNERABILITY (High)   | HTTP 200 |   30.0 ms | Horizontalni IDOR: Stranka B bere tuj zahtevek GET /api/tickets/2
+[SEC-03.5] VULNERABILITY (Low)    | HTTP 500 |   41.2 ms | Horizontalni IDOR: Stranka B poskuša preklicati tuj zahtevek POST /api/tickets/2/cancel
+[SEC-03.6] VULNERABILITY (Low)    | HTTP 500 |   12.7 ms | Vertikalna eskalacija: Stranka (CUSTOMER) kliče skrbniški endpoint GET /api/v1/admin/users
+[SEC-03.7] VULNERABILITY (Medium) | HTTP 200 |   37.5 ms | Dostop stranke (CUSTOMER) do izvajalskega iskalnika zahtevkov GET /api/tickets/nearby
+[SEC-04.1] VULNERABILITY (Medium) | HTTP 401 | 9003.3 ms | Brute-Force napad na POST /api/v1/auth/login (20 zaporednih neuspešnih prijav)
+[SEC-04.2] PASSED                 | HTTP 200 |   36.3 ms | Preprečevanje naštevanja uporabnikov (User Enumeration) na /api/v1/auth/forgot-password
+[SEC-05.1] PASSED                 | HTTP 200 |   46.2 ms | Prisotnost varnostnih glav X-Content-Type-Options in X-Frame-Options
+[SEC-05.2] VULNERABILITY (Medium) | HTTP 200 |   46.2 ms | Prisotnost varnostne glave Content-Security-Policy (CSP)
+[SEC-05.3] PASSED                 | HTTP 403 |   18.5 ms | Zavrnitev CORS preflight zahtevka z nepooblaščene zunanje domene (evil-attacker.example.com)
+[SEC-05.4] VULNERABILITY (Low)    | HTTP 200 |    7.9 ms | Preverjanje javne izpostavljenosti Swagger UI dokumentacije (/swagger-ui/index.html)
+================================================================================
+Skupaj izvedenih testov: 21 | Uspešni (PASSED): 13 | Odkrite pomanjkljivosti: 8
+Celotno trajanje: 10.80 s | Poročilo shranjeno v: Naloga8\rezultati\m-se-dast.json
+================================================================================

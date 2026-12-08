@@ -1,0 +1,29 @@
+M-FS-1 RTM Audit | Frontend :5173 HTTP 200 | Backend :8080 HTTP 200 | Controller endpoints: 96 | DB tables: 15
+================================================================================================================
+F-01.1 | UI=True  | API=True  | DB=True  | OK           | Registracija stranke in izvajalca + potrditev e-poste
+F-01.2 | UI=True  | API=True  | DB=True  | OK           | Prijava (JWT/refresh), moc gesla, pozabljeno/ponastavljeno geslo
+F-01.3 | UI=False | API=True  | DB=True  | MISSING (UI) | Dvofaktorska avtentikacija 2FA TOTP (vklop/izklop + prijava)
+F-02.1 | UI=True  | API=True  | DB=True  | OK           | Veckriterijsko filtriranje in razvrscanje izvajalcev
+F-02.2 | UI=True  | API=True  | DB=True  | OK           | Zemljevid Leaflet in javni profil izvajalca
+F-02.3 | UI=True  | API=True  | DB=True  | OK           | Priljubljeni izvajalci (Saved Providers)
+F-03.1 | UI=True  | API=True  | DB=True  | OK           | Oddaja zahtevka (opis, lokacija, nujnost, nalaganje slik)
+F-03.2 | UI=True  | API=True  | DB=True  | OK           | Dodelitev izvajalcu (Open / Specific provider + termin)
+F-03.3 | UI=True  | API=True  | DB=True  | OK           | Pregled in preklic zahtevka (PENDING_APPROVAL -> CANCELLED)
+F-04.1 | UI=True  | API=True  | DB=True  | OK           | Zivljenjski cikel zahtevka + sledenje v zivo (IN_TRANSIT)
+F-04.2 | UI=True  | API=True  | DB=True  | OK           | Izdaja racuna (>=1 EUR) in prenos PDF racuna z QR kodo
+F-04.3 | UI=True  | API=True  | DB=True  | OK           | Ocenjevanje izvajalca (1-5*, upsert, izbris ob COMPLETED)
+F-05.1 | UI=True  | API=True  | DB=True  | OK           | Klepet v realnem casu (WebSocket/STOMP)
+F-05.2 | UI=True  | API=True  | DB=True  | OK           | Urejanje in mehki izbris sporocil v klepetu
+F-05.3 | UI=True  | API=True  | DB=True  | OK           | Potisna obvestila (NotificationBell, Mark all read, Clear all)
+F-06.1 | UI=True  | API=True  | DB=True  | OK           | Urejanje osebnih podatkov in profilne slike
+F-06.2 | UI=True  | API=True  | DB=True  | OK           | Upravljanje privzete lokacije stavbe (LocationModal)
+F-06.3 | UI=True  | API=True  | DB=True  | OK           | Sprememba gesla in mehki izbris racuna (Danger zone)
+F-07.1 | UI=True  | API=True  | DB=True  | OK           | Koledar razpolozljivosti izvajalca (AVAILABLE/BREAK/OFF)
+F-07.2 | UI=True  | API=True  | DB=True  | OK           | Nastavitev in validacija IBAN (MOD-97)
+F-07.3 | UI=True  | API=True  | DB=True  | OK           | Pregled zasluzkov in zgodovine izplacil
+F-08.1 | UI=True  | API=True  | DB=True  | OK           | Skrbnik: moderiranje vlog novih izvajalcev
+F-08.2 | UI=True  | API=True  | DB=True  | OK           | Skrbnik: upravljanje uporabnikov (suspenz/reaktivacija/vloga)
+F-08.3 | UI=True  | API=True  | DB=True  | OK           | Skrbnik: pregled in nadzor vseh zahtevkov
+================================================================================================================
+Summary: 23/24 implemented (A=1, B=24, X_FC=95.83%)
+Opomba: F-01.3 (2FA TOTP vklop/izklop) ima zaledne tocke (/api/v1/user/2fa/setup, /enable, /disable) in React hooke, nima pa UI vmesnika na /profile/edit.
